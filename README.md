@@ -1,4 +1,4 @@
-# ProxyFlow Suite
+# ProxyFlow Suite v2.0
 
 **Included Scripts:**  
 - proxyflow.py → downloads public proxy lists, checks which ones work, and saves the active ones.  
