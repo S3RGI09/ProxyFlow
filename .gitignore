@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated proxy lists and reports
+working_proxies.txt
+checked_proxies.txt
+
+# Local/editor files
+.DS_Store
+.vscode/
+.idea/
