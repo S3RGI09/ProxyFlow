@@ -1,116 +1,99 @@
-# ProxyFlow Suite v2.0
+# ProxyFlow
 
-**Included Scripts:**  
-- proxyflow.py → downloads public proxy lists, checks which ones work, and saves the active ones.  
-- checker.py → tests working proxies, measures their speed, ping, and retrieves country information.  
+**A Python toolkit for collecting and testing publicly listed proxy endpoints.**
 
-**Author:** S3RGI09  
+ProxyFlow 2.0 contains two scripts: an asynchronous proxy-list collector/checker and a separate results checker that measures connection performance and retrieves approximate country information.
 
----
+![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)
+![Networking](https://img.shields.io/badge/Focus-Networking-blue)
 
-## Description
+## Components
 
-The ProxyFlow Suite is a set of scripts for managing public proxies. It allows you to:  
+| Script | Purpose |
+| --- | --- |
+| `proxyflow.py` | Fetches public proxy lists, tests endpoints asynchronously and writes results. |
+| `checker.py` | Reads `working_proxies.txt`, tests HTTP connectivity and writes a CSV-style report. |
 
-1. Download proxy lists from the internet.  
-2. Filter proxies that actually work.  
-3. Measure their download speed and response time (ping).  
-4. Retrieve geographic information (country) for each proxy.  
-5. Save all information in an organized file for later use.  
+### ProxyFlow collector
 
-These scripts are **NOT intended for malicious use**. They should only be used for educational purposes, research, testing, or legal web scraping.  
+The collector retrieves public lists for HTTP, HTTPS, SOCKS4 and SOCKS5 endpoints from configured online sources. It tests candidate endpoints and records results for later inspection.
 
----
+### Checker
 
-## How the Scripts Work
+The secondary checker reads `working_proxies.txt`, tests each endpoint against a configured HTTP test service and writes `checked_proxies.txt` with IP, port, country, elapsed request time and an approximate TCP connection time.
 
-### proxyflow.py
-- Downloads proxies from public lists on the internet.  
-- Filters proxies that respond to HTTP/HTTPS requests.  
-- Saves working proxies in a file called working_proxies.txt.  
-- Can optionally use multiple threads to speed up the process.  
-
-### checker.py
-- Reads the list of proxies from working_proxies.txt.  
-- Tests if each proxy works with HTTPS.  
-- Measures download speed and approximate ping.  
-- Retrieves the country associated with each IP using ip-api.com.  
-- Generates a final file checked_proxies.txt or CSV containing:  
-
-```
-IP, Port, Country, Speed (s), Ping (ms)
-```
-
-- Shows the status of each proxy in the console while testing.  
-
----
-
-## Important Warnings
-
-- Public proxies are **not secure**: many may be malicious or log your traffic.  
-- **Do not use for spam, DDoS attacks, or illegal activities.**  
-- Many websites block proxies: only a few will work, and most are down.  
-- At best, only a small number of proxies will work, usually just over 10 from a large list.  
-- Most proxies **do not fully support HTTPS** or use self-signed certificates.  
-- Some proxies may **alter or log your traffic**.  
-- For added safety, **use a VPN** when testing unknown proxies.  
-- Always verify proxies before using them in any project.  
-- Response time and speed may vary significantly depending on the proxy and the time of day.  
-
----
-
-## Security Recommendations
-
-- Do not use proxies to transmit sensitive information.  
-- Limit request rates to avoid being blocked.  
-- Use a short timeout (5 seconds recommended) when testing proxies.  
-- Discard slow or high-latency proxies.  
-- Consider using private proxies for important projects or production.  
-- Never rely on public proxies for security or true anonymity.  
-
----
+Country information is requested from the external `ip-api.com` service.
 
 ## Requirements
 
-- Python 3.7+  
-- Python library: requests  
-- Internet access to download proxies and retrieve information from ip-api.com.  
+- Python 3.7 or later
+- Internet connectivity
+- Python packages used by the scripts:
 
----
-
-## Basic Usage
-
-### ProxyFlow
-```
-python proxyflow.py
+```bash
+python3 -m pip install aiohttp requests urllib3
 ```
 
-- Downloads public proxies and generates working_proxies.txt.
+## Installation
 
-### Checker
-```
-python checker.py
+```bash
+git clone https://github.com/S3RGI09/ProxyFlow.git
+cd ProxyFlow
 ```
 
-- Reads proxies from working_proxies.txt, tests them, measures speed and ping, and generates checked_proxies.txt.  
+## Usage
 
----
+Run the collector:
 
-## Output File Format
+```bash
+python3 proxyflow.py
+```
 
-- working_proxies.txt
+After the collector has produced its working-proxy list, run the secondary checker:
+
+```bash
+python3 checker.py
 ```
-IP:PORT
-```
-- checked_proxies.txt / CSV
-```
+
+The checker expects `working_proxies.txt` in the current working directory and writes `checked_proxies.txt`.
+
+## Output
+
+The checker writes a CSV-style file with the following columns:
+
+```csv
 IP,Port,Country,Speed(s),Ping(ms)
 ```
----
 
-## Additional Notes
+The measured request time and TCP connection time are approximate indicators, not a guarantee of real-world throughput or latency.
 
-- Proxies are tested one by one for accuracy, so large lists may take time.  
-- It is recommended to use proxies from reliable and updated sources.  
-- Both scripts can be combined with other legal scraping projects to enhance connection privacy.  
-- Always respect the terms of service of websites when using proxies.
+## Security considerations
+
+<blockquote>
+Public proxies are untrusted infrastructure. Their operators may inspect, modify, record or intercept traffic. Do not send passwords, personal information, session cookies or other sensitive data through public proxies.
+</blockquote>
+
+Additional points:
+
+- The current `checker.py` sends its test request with TLS certificate verification disabled (`verify=False`). This weakens HTTPS security and means the result must not be interpreted as a trusted TLS validation.
+- The country lookup uses an external third-party service over HTTP.
+- Proxy availability, ownership and behaviour can change without notice.
+- A successful connectivity test does not establish anonymity, privacy, safety or suitability for production.
+- Do not use proxies to bypass access controls, abuse services, send spam or conduct unauthorised activity. Respect service terms and applicable law.
+
+Use the project for controlled testing, learning and research. Prefer infrastructure you own or explicitly trust for any sensitive or production workload.
+
+## Limitations
+
+- Public lists can be stale, duplicated or unreliable.
+- Results depend on the target test endpoint, network conditions and timeout settings.
+- Country information is approximate and depends on third-party IP geolocation data.
+- The collector and secondary checker have different workflows and output formats.
+
+## Contributing
+
+Issues and pull requests are welcome. Include the operating system, Python version and relevant error output when reporting problems.
+
+## License
+
+See [LICENSE](LICENSE).
