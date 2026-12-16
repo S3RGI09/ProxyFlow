@@ -1,5 +1,7 @@
 # ProxyFlow
 
+[![CI](https://github.com/S3RGI09/ProxyFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/S3RGI09/ProxyFlow/actions/workflows/ci.yml)
+
 **A Python toolkit for collecting and testing publicly listed proxy endpoints.**
 
 ProxyFlow 2.0 contains two scripts: an asynchronous proxy-list collector/checker and a separate results checker that measures connection performance and retrieves approximate country information.
@@ -97,3 +99,10 @@ Issues and pull requests are welcome. Include the operating system, Python versi
 ## License
 
 See [LICENSE](LICENSE).
+
+
+## Project resources
+
+- [Changelog](CHANGELOG.md)
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
